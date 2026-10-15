@@ -46,3 +46,62 @@ grow_horizontal = 2
 theme_override_fonts/font = ExtResource("3_h2yge")
 theme_override_font_sizes/font_size = 40
 text = "SCORE: 0"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=785984973]
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=1659967830]
+offset_left = 271.0
+offset_top = 164.0
+offset_right = 1060.0
+offset_bottom = 584.0
+offset_transform_enabled = true
+
+[node name="Label" type="Label" parent="CanvasLayer/PanelContainer" unique_id=326151698]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -60)
+theme_override_colors/font_color = Color(0.30588236, 1, 0, 1)
+theme_override_fonts/font = ExtResource("3_h2yge")
+theme_override_font_sizes/font_size = 100
+text = "VICTORY!!!"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="CanvasLayer/PanelContainer" unique_id=917918470]
+process_mode = 2
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.7, 1.7)
+theme_override_fonts/font = ExtResource("3_h2yge")
+theme_override_font_sizes/font_size = 20
+text = "Restart"
+
+[node name="defeatPanel" type="PanelContainer" parent="CanvasLayer" unique_id=685108187]
+offset_left = 271.0
+offset_top = 164.0
+offset_right = 1060.0
+offset_bottom = 584.0
+
+[node name="Label" type="Label" parent="CanvasLayer/defeatPanel" unique_id=1599527098]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -60)
+theme_override_colors/font_color = Color(0.30588236, 1, 0, 1)
+theme_override_fonts/font = ExtResource("3_h2yge")
+theme_override_font_sizes/font_size = 100
+text = "DEFEAT :("
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="CanvasLayer/defeatPanel" unique_id=554842982]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.7, 1.7)
+theme_override_fonts/font = ExtResource("3_h2yge")
+theme_override_font_sizes/font_size = 20
+text = "Restart"
+
+[connection signal="pressed" from="CanvasLayer/PanelContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/defeatPanel/Button" to="." method="_on_button_2_pressed"]

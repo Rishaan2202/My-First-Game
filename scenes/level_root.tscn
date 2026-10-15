@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://cuk5sv63eiyl4" path="res://scenes/enemy.tscn" id="5_ssdv0"]
 [ext_resource type="PackedScene" uid="uid://4i86fcimkcw5" path="res://scenes/apple.tscn" id="6_cseeo"]
 [ext_resource type="Texture2D" uid="uid://cwbx1lnty1po8" path="res://assets/images/Tilemap/Checkpoint (Flag Idle)(64x64).png" id="8_3xth4"]
+[ext_resource type="Script" uid="uid://cr7ire5cw0wuo" path="res://scripts/checkpoint.gd" id="8_advu8"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ypoqj"]
 texture = ExtResource("1_olmbx")
@@ -249,6 +250,9 @@ animations = [{
 "speed": 20.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3uhwc"]
+size = Vector2(6.500004, 34.000004)
+
 [node name="LevelRoot" type="Node2D" unique_id=1606133905]
 scale = Vector2(3, 3)
 script = ExtResource("1_1vg6f")
@@ -284,11 +288,20 @@ position = Vector2(238.66667, 164.33333)
 [node name="apple2" parent="." unique_id=1677735414 instance=ExtResource("6_cseeo")]
 position = Vector2(278.6667, 86)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=896047037]
+[node name="checkpoint" type="Area2D" parent="." unique_id=1774699786 groups=["checkpoint"]]
+script = ExtResource("8_advu8")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="checkpoint" unique_id=896047037]
 texture_filter = 1
-position = Vector2(391.6667, 38.333336)
-scale = Vector2(0.8, 0.8)
+position = Vector2(399, 38.333332)
+scale = Vector2(0.8000001, 0.8000001)
 sprite_frames = SubResource("SpriteFrames_3uhwc")
 autoplay = "default"
 frame = 7
 frame_progress = 0.042193014
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="checkpoint" unique_id=1598849302]
+position = Vector2(434.08334, 47.666668)
+shape = SubResource("RectangleShape2D_3uhwc")
+
+[connection signal="body_entered" from="checkpoint" to="checkpoint" method="_on_body_entered"]

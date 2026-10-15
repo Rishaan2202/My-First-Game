@@ -5,18 +5,28 @@ extends Node
 @onready var apple: Area2D = $apple
 @onready var apple1: Area2D = $apple1
 @onready var apple2: Area2D = $apple2
+@onready var checkpoint: Area2D = $checkpoint
 
-var gained_apples: int = 0
-signal score(points: int)
+signal died()
+signal won()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	sound.play()	
+	sound.play()
+	if enemy_node:
+		enemy_node.player_died.connect(_handle_die)
+	if checkpoint:
+		checkpoint.victory.connect(_handle_victory)		
 
-func handleDie() -> void:
+func _handle_victory() -> void:
+	print("player Won")
+	won.emit()
+
+func _handle_die() -> void:
+	print("Player Died")	
 	if player.has_method("death_animation"):
-		player.death_animation()
-	print("Player Died")			
+		player.death_animation()	
+	died.emit()			
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
