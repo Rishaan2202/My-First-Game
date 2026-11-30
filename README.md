@@ -3,7 +3,7 @@
 A really simple platformer game made for the motive of me entering this crazy world of Game Dev! This is a really basic game and i’ve just started game dev so pls don’t judge my capabilities yet.
 </h2>
 <br>
-    <h1> ``` NOTE: This project has been made with the help of a youtube tutoril, though it's not a 1:1 copy, I've added different charater, different tilesets and different arrangement of stuff! ```</h1>
+    <h3> ``` NOTE: This project has been made with the help of a youtube tutorial, though it's not a 1:1 copy, I've added different charater, different tilesets and different arrangement of stuff! I even made one feature of hearts and my custom background!!!```</h3>
 <br>
 <h2>
 This game is entirely made on Godot and is hosted on itch.io While making this game, I’ve come across many kinds of new stuff, some of the nodes i got to get familiar with are as follows:
@@ -55,13 +55,12 @@ Here are the apples or we can say the ones which give points when taken!
 Now, let's take a look at the entire project, hope it looks great!
 <br>
 <br>
-<img width="691" height="392" alt="image" src="https://github.com/user-attachments/assets/c61a5ef4-07ef-4169-b5fe-f3da491e58ca" />
-
+<img width="643" height="363" alt="image" src="https://github.com/user-attachments/assets/32680ecd-6cf6-44ab-8db5-aa83c0f51075" />
 </h2>
 <br>
 <br>
 <h1>AI Declaration</h1>
-<h2>No AI has been used to generate any code or assets of this code, but I did use some ai to know how godot works! I have used some assets from itch.io too!</h2>
+<h2>No AI has been used to generate any code or assets of this code, but I did use some ai to know how godot works! I have used some assets from itch.io too! I have made the background myself though!</h2>
 <br>
 <br>
 <h2>
