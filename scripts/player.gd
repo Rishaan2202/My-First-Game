@@ -5,19 +5,31 @@ extends CharacterBody2D
 const SPEED = 300.0
 const JUMP_VELOCITY = -950.0
 
-var is_dead: bool = false
+var die_count: int = 0
+var is_dead: bool =  false
+var is_hurt: bool = false
 
 func death_animation() -> void:
-	is_dead = true
+	die_count += 1
+	is_hurt = true
+	
 	velocity = Vector2.ZERO
-	animated_sprite_2d.animation = "hit"
-	await get_tree().create_timer(1.5).timeout
-	queue_free()
+	animated_sprite_2d.play("hit")
+	
+	if die_count >= 3:
+		is_dead = true
+		is_hurt = true
+		await get_tree().create_timer(1.5).timeout
+		queue_free()
+	else:
+		is_hurt = true
+		await get_tree().create_timer(1.5).timeout
+		is_hurt = false
 
 func _physics_process(delta: float) -> void:
 	
 	#Return if Player is dead already
-	if is_dead:
+	if is_dead or is_hurt:
 		return
 	
 	# Add animations

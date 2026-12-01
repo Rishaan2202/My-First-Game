@@ -4,13 +4,22 @@ extends Node
 @onready var score_label: Label = $Score/ScorePanel/ScoreLabel
 @onready var victory_panel: PanelContainer = $CanvasLayer/PanelContainer
 @onready var defeat_panel: PanelContainer = $CanvasLayer/defeatPanel
+@onready var health_bar: Label = $Health/HealthBar/HealthBar
+@onready var player: CharacterBody2D = get_tree().get_first_node_in_group("player")
 
 var score = 0
+var die_count = 0
+
+var player_spawn_position: Vector2
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	defeat_panel.visible = false
 	victory_panel.visible = false
+	
+	if player:
+		player_spawn_position = player.global_position
+	
 	_setup_level()
 	score_label.text = "SCORE: %s " % score
 
@@ -39,14 +48,28 @@ func _setup_level() -> void:
 # -----------------		
 
 func _handle_die() -> void:
-	print("DEAD")
-	defeat_panel.visible = true	
+	print("Hit")
+	die_count += 1
+	
+	if die_count == 3:
+		print("Died")
+		await get_tree().create_timer(1.5).timeout
+		health_bar.text	= ""
+		defeat_panel.visible = true	
+	elif die_count == 2:
+		await get_tree().create_timer(1.5).timeout
+		player.global_position = player_spawn_position
+		health_bar.text	= "💛"
+	elif die_count == 1:
+		await get_tree().create_timer(1.5).timeout
+		player.global_position = player_spawn_position
+		health_bar.text = "💛💛"
+			
 
 
 func _handle_victory() -> void:
-	print("Won")
-	get_tree().paused = true
-	victory_panel.visible = true
+	print("Level 1 CLeared")
+	get_tree().call_deferred("change_scene_to_file", "res://scenes/level_2.tscn")
 
 
 func handle_score_display(apple_node) -> void:

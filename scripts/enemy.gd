@@ -6,6 +6,7 @@ signal player_died()
 var direction = -1.0
 var speed = 50.0
 
+var can_damage: bool = true
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -24,7 +25,10 @@ func _process(delta: float) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	print(body.name, " touched the enemy!")
-	if body.is_in_group("player"):
+	if body.is_in_group("player") and can_damage:
+		can_damage = false
 		player_died.emit()
+		await get_tree().create_timer(1.5).timeout
+		can_damage = true
 	else:
 		return	

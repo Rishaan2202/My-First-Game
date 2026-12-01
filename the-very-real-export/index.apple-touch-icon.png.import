@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cm5yv3nqpxi8k"
-path="res://.godot/imported/Wall Jump (32x32).png-da0d6e855cbfe836c551a91e90d2d953.ctex"
+uid="uid://vh38gyvjawfk"
+path="res://.godot/imported/index.apple-touch-icon.png-159b9d3a184a608aaaa56f7fbd2a1288.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/Player/Wall Jump (32x32).png"
-dest_files=["res://.godot/imported/Wall Jump (32x32).png-da0d6e855cbfe836c551a91e90d2d953.ctex"]
+source_file="res://the-very-real-export/index.apple-touch-icon.png"
+dest_files=["res://.godot/imported/index.apple-touch-icon.png-159b9d3a184a608aaaa56f7fbd2a1288.ctex"]
 
 [params]
 

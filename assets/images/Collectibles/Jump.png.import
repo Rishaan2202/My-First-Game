@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cwgiibr1sv2vw"
-path="res://.godot/imported/Idle (32x32).png-c60dba63da3219e825f93e9b86d813da.ctex"
+uid="uid://qatm0q6j6r6e"
+path="res://.godot/imported/Jump.png-4c2bf63ff0f6e042e515808cf90571d6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/Player/Idle (32x32).png"
-dest_files=["res://.godot/imported/Idle (32x32).png-c60dba63da3219e825f93e9b86d813da.ctex"]
+source_file="res://assets/images/Collectibles/Jump.png"
+dest_files=["res://.godot/imported/Jump.png-4c2bf63ff0f6e042e515808cf90571d6.ctex"]
 
 [params]
 

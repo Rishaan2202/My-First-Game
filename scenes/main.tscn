@@ -23,6 +23,7 @@ script = ExtResource("1_jyhfs")
 [node name="Score" type="CanvasLayer" parent="." unique_id=1614297500]
 
 [node name="ScorePanel" type="Panel" parent="Score" unique_id=576213333]
+custom_minimum_size = Vector2(-100, 0)
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -31,9 +32,12 @@ offset_top = 20.0
 offset_right = 80.0
 offset_bottom = 80.0
 grow_horizontal = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-60, 0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_3uhwc")
 
 [node name="ScoreLabel" type="Label" parent="Score/ScorePanel" unique_id=1592897729]
+custom_minimum_size = Vector2(-100, 0)
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -46,6 +50,35 @@ grow_horizontal = 2
 theme_override_fonts/font = ExtResource("3_h2yge")
 theme_override_font_sizes/font_size = 40
 text = "SCORE: 0"
+
+[node name="Health" type="CanvasLayer" parent="." unique_id=241380888]
+
+[node name="HealthBar" type="Panel" parent="Health" unique_id=602576437]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -80.0
+offset_top = 20.0
+offset_right = 80.0
+offset_bottom = 80.0
+grow_horizontal = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(120, 0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_3uhwc")
+
+[node name="HealthBar" type="Label" parent="Health/HealthBar" unique_id=1426794848]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -68.5
+offset_top = 13.0
+offset_right = 68.5
+offset_bottom = 55.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("3_h2yge")
+theme_override_font_sizes/font_size = 40
+text = "💛💛💛"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=785984973]
 

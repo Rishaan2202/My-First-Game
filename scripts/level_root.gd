@@ -6,6 +6,7 @@ extends Node
 @onready var apple1: Area2D = $apple1
 @onready var apple2: Area2D = $apple2
 @onready var checkpoint: Area2D = $checkpoint
+@onready var enemy_2: Area2D = $enemy2
 
 signal died()
 signal won()
@@ -15,6 +16,7 @@ func _ready() -> void:
 	sound.play()
 	if enemy_node:
 		enemy_node.player_died.connect(_handle_die)
+		enemy_2.player_died.connect(_handle_die)
 	if checkpoint:
 		checkpoint.victory.connect(_handle_victory)		
 
@@ -23,10 +25,12 @@ func _handle_victory() -> void:
 	won.emit()
 
 func _handle_die() -> void:
-	print("Player Died")	
+	print("Player Died")
+	
 	if player.has_method("death_animation"):
-		player.death_animation()	
-	died.emit()			
+		player.death_animation()
+	
+	died.emit()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
