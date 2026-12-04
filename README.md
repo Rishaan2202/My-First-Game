@@ -3,7 +3,7 @@
 A really simple platformer game made for the motive of me entering this crazy world of Game Dev! This is a really basic game and i’ve just started game dev so pls don’t judge my capabilities yet.
 </h2>
 <br>
-    <h3> ``` NOTE: This project has been made with the help of a youtube tutorial, though it's not a 1:1 copy, I've added different charater, different tilesets and different arrangement of stuff! I even made one feature of hearts and my custom background!!!```</h3>
+    <h3> ``` NOTE: This project has been made with the help of a youtube tutorial, though it's not a 1:1 copy, I've added different charater, different tilesets and different arrangement of stuff! I even made one feature of hearts, my custom handmade background and handmade Bounce Pads!```</h3>
 <br>
 <h2>
 This game is entirely made on Godot and is hosted on itch.io While making this game, I’ve come across many kinds of new stuff, some of the nodes i got to get familiar with are as follows:
@@ -28,7 +28,13 @@ You can access and play my game here:
 <h2>
 Now, let's take a look into all the components of this game!
 <br>
-Firstly, we have the player, which is a CharacterBody2D, here is how it looks like:
+Firstly, we have the landing page, which is completely designed by me and not from anywhere on the internet. I tried to give it a bit of goofy look, here's how it looks like, lmk if you like it :)
+<br>
+<br>
+<img width="637" height="358" alt="image" src="https://github.com/user-attachments/assets/b3a74a04-ee9d-4fba-9d8e-faed75e9ef9f" />
+<br>
+<br>
+Then, we have the player, which is a CharacterBody2D, here is how it looks like:
 <br>
 <br>
 <img width="44" height="80" alt="image" src="https://github.com/user-attachments/assets/f1855818-a916-4a0d-a544-dde814de2c7d" />
@@ -52,11 +58,24 @@ Here are the apples or we can say the ones which give points when taken!
 <img width="132" height="120" alt="image" src="https://github.com/user-attachments/assets/dffdf01b-50b7-40c7-ba9f-e6daeeae3446" />
 <br>
 <br>
-Now, let's take a look at the entire project, hope it looks great!
+Now, let's take a look at the entire level 1, yes you read it right, I have even one more level!!!
 <br>
 <br>
 <img width="643" height="363" alt="image" src="https://github.com/user-attachments/assets/32680ecd-6cf6-44ab-8db5-aa83c0f51075" />
 </h2>
+<br>
+<br>
+Here comes my custom made bounce pad, and it looks so cool!!!
+<br>
+<br>
+<img width="43" height="29" alt="image" src="https://github.com/user-attachments/assets/63835965-03a3-4f16-97e3-f0e3bacfac15" />
+<img width="44" height="50" alt="image" src="https://github.com/user-attachments/assets/35f8c093-cdec-41f3-8d6d-2d2ffc1b5104" />
+<br>
+<br>
+<h2>Let's take a look at the Level 2!
+<br>
+<br>
+<img width="637" height="358" alt="image" src="https://github.com/user-attachments/assets/6b71f151-f162-4d09-b87a-448acc4f49d0" />
 <br>
 <br>
 <h1>AI Declaration</h1>
