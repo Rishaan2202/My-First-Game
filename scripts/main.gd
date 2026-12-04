@@ -1,47 +1,53 @@
 extends Node
-@onready var sound = $AudioStreamPlayer2D
-@onready var level_1: Node2D = $LevelRoot
+@onready var sound: AudioStreamPlayer2D = $bgSound
 @onready var score_label: Label = $Score/ScorePanel/ScoreLabel
 @onready var victory_panel: PanelContainer = $CanvasLayer/PanelContainer
 @onready var defeat_panel: PanelContainer = $CanvasLayer/defeatPanel
 @onready var health_bar: Label = $Health/HealthBar/HealthBar
-@onready var player: CharacterBody2D = get_tree().get_first_node_in_group("player")
+@onready var landing: Node2D = $Landing
 
 var score = 0
 var die_count = 0
 
-var player_spawn_position: Vector2
+const level_1 = preload("res://scenes/level_root.tscn")
+const level_2 = preload("res://scenes/level_2.tscn")
+
+var current_level: Node
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	defeat_panel.visible = false
 	victory_panel.visible = false
-	
-	if player:
-		player_spawn_position = player.global_position
-	
-	_setup_level()
+	landing.enter_game.connect(_enter_level_1)
 	score_label.text = "SCORE: %s " % score
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 	
-	
-func _setup_level() -> void:
-	if level_1:
-		level_1.won.connect(_handle_victory)
-		level_1.died.connect(_handle_die)
-	
-	var checkpoint = get_tree().get_nodes_in_group("checkpoint")
-	for checkpoint_node in get_tree().get_nodes_in_group("checkpoint"):
-		if checkpoint_node.has_signal("victory"):
-			checkpoint_node.victory.connect(_handle_victory)
-	
-	var apples = get_tree().get_nodes_in_group("apples")
+func _load_level(scene: PackedScene) -> void:
+	if current_level:
+		current_level.queue_free()
+		await get_tree().process_frame
+	current_level = scene.instantiate()
+	add_child(current_level)
+	current_level.won.connect(_on_level_won)
+	if current_level.has_signal("died"):
+		current_level.died.connect(_handle_die)
 	for apple_node in get_tree().get_nodes_in_group("apples"):
-		if apple_node.has_signal("apple_gained"):
-			apple_node.apple_gained.connect(handle_score_display.bind(apple_node))	
+			if current_level.is_ancestor_of(apple_node) and apple_node.has_signal("apple_gained"):
+				apple_node.apple_gained.connect(handle_score_display.bind(apple_node))	
+	
+func _enter_level_1() -> void:
+	
+	print("score visible", score_label.visible)
+	print("score parent visible", score_label.get_parent().visible)
+	print("score global visible", score_label.is_visible_in_tree())
+	
+	landing.hide()	
+	score_label.show()
+	health_bar.show()
+	_load_level(level_1)
 	
 # -----------------
 # Signal Handlers
@@ -58,19 +64,23 @@ func _handle_die() -> void:
 		defeat_panel.visible = true	
 	elif die_count == 2:
 		await get_tree().create_timer(1.5).timeout
-		player.global_position = player_spawn_position
+		current_level.player.global_position = current_level.spawn_position
 		health_bar.text	= "💛"
 	elif die_count == 1:
 		await get_tree().create_timer(1.5).timeout
-		player.global_position = player_spawn_position
+		current_level.player.global_position = current_level.spawn_position
 		health_bar.text = "💛💛"
 			
 
 
-func _handle_victory() -> void:
-	print("Level 1 CLeared")
-	get_tree().call_deferred("change_scene_to_file", "res://scenes/level_2.tscn")
-
+func _on_level_won() -> void:
+	print("VICTORY")
+	print("level:", get_tree().current_scene.name)
+	
+	if current_level.scene_file_path == level_1.resource_path:
+		_load_level.call_deferred(level_2)
+	else:
+		victory_panel.visible = true
 
 func handle_score_display(apple_node) -> void:
 	

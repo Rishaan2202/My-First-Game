@@ -11,11 +11,15 @@ extends Node
 signal died()
 signal won()
 
+var spawn_position: Vector2
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	spawn_position = player.global_position
 	sound.play()
 	if enemy_node:
 		enemy_node.player_died.connect(_handle_die)
+	if enemy_2:	
 		enemy_2.player_died.connect(_handle_die)
 	if checkpoint:
 		checkpoint.victory.connect(_handle_victory)		

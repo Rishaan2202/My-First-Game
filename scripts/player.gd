@@ -3,7 +3,7 @@ extends CharacterBody2D
 @onready var jump_sound = $AudioStreamPlayer2D
 
 const SPEED = 300.0
-const JUMP_VELOCITY = -950.0
+var JUMP_VELOCITY = -950.0
 
 var die_count: int = 0
 var is_dead: bool =  false
@@ -61,3 +61,21 @@ func _physics_process(delta: float) -> void:
 		animated_sprite_2d.flip_h = false	
 	
 	move_and_slide()
+
+func bounce_pad() -> void:
+	JUMP_VELOCITY = -1500.00
+	jump_sound.play()
+	velocity.y = JUMP_VELOCITY
+	await get_tree().create_timer(0.5).timeout
+	JUMP_VELOCITY = -950
+
+func _on_bounce_pad_body_entered(body: Node2D) -> void:
+	bounce_pad()
+
+
+func _on_bounce_pad_2_entered(body: Node2D) -> void:
+	bounce_pad()
+
+
+func _on_bounce_pad_3_body_entered(body: Node2D) -> void:
+	bounce_pad()

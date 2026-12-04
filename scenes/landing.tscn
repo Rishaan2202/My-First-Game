@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bh2hv6kjygfqr"]
+
+[ext_resource type="Script" path="res://scripts/landing.gd" id="1_b236o"]
+[ext_resource type="Texture2D" uid="uid://cfxnxryhwcquy" path="res://assets/images/Background/IMG-20261130-WA0000.jpg" id="1_mfct4"]
+
+[node name="Landing" type="Node2D" unique_id=1494743319]
+script = ExtResource("1_b236o")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=513315677]
+position = Vector2(642, 361)
+texture = ExtResource("1_mfct4")
+
+[node name="Button" type="Button" parent="." unique_id=1958191009]
+offset_left = 155.0
+offset_top = 542.0
+offset_right = 572.0
+offset_bottom = 650.0
+theme_override_font_sizes/font_size = 50
+text = "Hop In!"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

@@ -4,6 +4,41 @@
 [ext_resource type="Texture2D" uid="uid://xgwqv6lga7y5" path="res://assets/images/Tilemap/Terrain (16x16).png" id="1_pbc48"]
 [ext_resource type="Texture2D" uid="uid://cfxnxryhwcquy" path="res://assets/images/Background/IMG-20261130-WA0000.jpg" id="2_pbc48"]
 [ext_resource type="PackedScene" uid="uid://bbjuuykifqr2b" path="res://scenes/player.tscn" id="4_eqxsl"]
+[ext_resource type="Script" uid="uid://bibr5r6pgcm0i" path="res://scenes/bounce_pad.gd" id="4_wo48x"]
+[ext_resource type="Texture2D" uid="uid://bcott78ls8uh8" path="res://assets/images/spritesheet.png" id="5_b4j7a"]
+[ext_resource type="Script" uid="uid://cmpkqi3kvb05h" path="res://scenes/bounce_pad_2.gd" id="6_y0kc7"]
+[ext_resource type="Script" uid="uid://ioo4vpdop3xt" path="res://scenes/bounce_pad_3.gd" id="7_ne2mo"]
+[ext_resource type="Texture2D" uid="uid://cwbx1lnty1po8" path="res://assets/images/Tilemap/Checkpoint (Flag Idle)(64x64).png" id="10_hey2k"]
+[ext_resource type="AudioStream" uid="uid://hgrycj3toc83" path="res://assets/sounds/bgsound.mp3" id="11_hey2k"]
+
+[sub_resource type="GDScript" id="GDScript_que50"]
+script/source = "extends Node
+@onready var sound = $bgSound
+@onready var checkpoint: Area2D = $checkpoint
+@onready var player: CharacterBody2D = $player
+
+signal died()
+signal won()
+
+var spawn_position: Vector2
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	spawn_position = player.global_position
+	sound.play()
+
+	if checkpoint:
+		checkpoint.victory.connect(_handle_victory)		
+
+func _handle_victory() -> void:
+	print(\"player Won\")
+	won.emit()
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(_delta: float) -> void:
+	pass
+"
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pbc48"]
 texture = ExtResource("1_pbc48")
@@ -313,8 +348,139 @@ physics_layer_1/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_pbc48")
 sources/1 = SubResource("TileSetAtlasSource_eqxsl")
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_ne2mo"]
+atlas = ExtResource("5_b4j7a")
+region = Rect2(136, 0, 136, 184)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wo48x"]
+atlas = ExtResource("5_b4j7a")
+region = Rect2(0, 0, 136, 184)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y0kc7"]
+atlas = ExtResource("5_b4j7a")
+region = Rect2(136, 0, 136, 184)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_celxf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ne2mo")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_wo48x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y0kc7")
+}],
+"loop": 1,
+"name": &"open",
+"speed": 3.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3uhwc"]
+size = Vector2(72, 40)
+
+[sub_resource type="GDScript" id="GDScript_hey2k"]
+script/source = "extends Area2D
+
+signal victory()
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.is_in_group(\"player\"):
+		victory.emit()
+	else:
+		return	
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_advu8"]
+atlas = ExtResource("10_hey2k")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yn2ky"]
+atlas = ExtResource("10_hey2k")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gqdpd"]
+atlas = ExtResource("10_hey2k")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a5oo3"]
+atlas = ExtResource("10_hey2k")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gjffo"]
+atlas = ExtResource("10_hey2k")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a7awj"]
+atlas = ExtResource("10_hey2k")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_esjri"]
+atlas = ExtResource("10_hey2k")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7sqvf"]
+atlas = ExtResource("10_hey2k")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wnuv4"]
+atlas = ExtResource("10_hey2k")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_487ln"]
+atlas = ExtResource("10_hey2k")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_172wr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_advu8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yn2ky")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gqdpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a5oo3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gjffo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7awj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_esjri")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7sqvf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wnuv4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_487ln")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 20.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g2hoc"]
+size = Vector2(6.500004, 34.000004)
+
 [node name="level_2" type="Node2D" unique_id=1934986906]
 position = Vector2(-2, 0)
+script = SubResource("GDScript_que50")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=356786527]
 texture_filter = 1
@@ -327,6 +493,76 @@ scale = Vector2(3, 3)
 tile_map_data = PackedByteArray("AAAGAA4AAQAEAAQAAAAEAA4AAQABAAMAAAADAA4AAQABAAMAAAACAA4AAQABAAMAAAABAA4AAQABAAMAAAAAAA4AAQABAAMAAAAHAA4AAQABAAMAAAAIAA4AAQABAAMAAAAJAA4AAQABAAMAAAAKAA4AAQABAAMAAAALAA4AAQABAAMAAAAMAA4AAQABAAMAAAANAA4AAQADAAQAAAAOAA4AAQAEAAQAAAAPAA4AAQABAAMAAAAQAA4AAQABAAMAAAARAA4AAQABAAMAAAASAA4AAQABAAMAAAATAA4AAQABAAMAAAAUAA4AAQABAAMAAAAVAA4AAQADAAQAAAAWAA4AAQAEAAQAAAAXAA4AAQABAAMAAAAYAA4AAQABAAMAAAAZAA4AAQABAAMAAAAaAA4AAQABAAMAAAAFAAkAAQADAAMAAAAFAAoAAQADAAQAAAAFAAsAAQADAAMAAAAFAAwAAQADAAQAAAAGAAkAAQAEAAMAAAAGAAoAAQAEAAQAAAAGAAsAAQAEAAMAAAAGAAwAAQAEAAQAAAAGAA0AAQAEAAMAAAAFAA4AAQADAAQAAAAFAA0AAQADAAMAAAANAAwAAQADAAQAAAANAAoAAQADAAQAAAANAAgAAQADAAQAAAAOAAwAAQAEAAQAAAAOAAoAAQAEAAQAAAAOAAgAAQAEAAQAAAANAA0AAQADAAMAAAANAAsAAQADAAMAAAANAAkAAQADAAMAAAANAAcAAQADAAMAAAAOAAcAAQAEAAMAAAAOAAkAAQAEAAMAAAAOAAsAAQAEAAMAAAAOAA0AAQAEAAMAAAAVAAwAAQADAAQAAAAVAAoAAQADAAQAAAAVAAgAAQADAAQAAAAVAAYAAQADAAQAAAAWAAwAAQAEAAQAAAAWAAoAAQAEAAQAAAAWAAgAAQAEAAQAAAAWAAYAAQAEAAQAAAAVAA0AAQADAAMAAAAVAAsAAQADAAMAAAAVAAkAAQADAAMAAAAVAAcAAQADAAMAAAAVAAUAAQADAAMAAAAWAA0AAQAEAAMAAAAWAAsAAQAEAAMAAAAWAAkAAQAEAAMAAAAWAAcAAQAEAAMAAAAWAAUAAQAEAAMAAAAJAAgAAQAIAAQAAAARAAYAAQAIAAQAAAAaAAMAAQABAAMAAAAZAAMAAQABAAMAAAA=")
 tile_set = SubResource("TileSet_b4j7a")
 
+[node name="Area2D" type="Area2D" parent="." unique_id=1819520794]
+script = ExtResource("4_wo48x")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D" unique_id=2117038722]
+position = Vector2(198, 633.00006)
+scale = Vector2(0.5441176, 0.4673913)
+sprite_frames = SubResource("SpriteFrames_celxf")
+animation = &"open"
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=413798534]
+position = Vector2(198, 653)
+shape = SubResource("RectangleShape2D_3uhwc")
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=1686585559]
+script = ExtResource("6_y0kc7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D2" unique_id=1814171745]
+position = Vector2(581.00006, 629)
+scale = Vector2(0.5441176, 0.4673913)
+sprite_frames = SubResource("SpriteFrames_celxf")
+animation = &"open"
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1194576054]
+position = Vector2(580, 651)
+shape = SubResource("RectangleShape2D_3uhwc")
+
+[node name="Area2D3" type="Area2D" parent="." unique_id=1521581600]
+script = ExtResource("7_ne2mo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D3" unique_id=1104852208]
+position = Vector2(962, 632)
+scale = Vector2(0.5441176, 0.4673913)
+sprite_frames = SubResource("SpriteFrames_celxf")
+animation = &"open"
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D3" unique_id=218219101]
+position = Vector2(963, 653)
+shape = SubResource("RectangleShape2D_3uhwc")
+
 [node name="player" parent="." unique_id=1770827366 instance=ExtResource("4_eqxsl")]
 position = Vector2(70, 540)
 scale = Vector2(3, 3)
+
+[node name="checkpoint" type="Area2D" parent="." unique_id=1681843337 groups=["checkpoint"]]
+script = SubResource("GDScript_hey2k")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="checkpoint" unique_id=820862493]
+texture_filter = 1
+position = Vector2(1249, 94.00001)
+scale = Vector2(1.5187497, 1.5812501)
+sprite_frames = SubResource("SpriteFrames_172wr")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="checkpoint" unique_id=1955043897]
+position = Vector2(1271.6833, 126.933334)
+shape = SubResource("RectangleShape2D_g2hoc")
+
+[node name="bgSound" type="AudioStreamPlayer2D" parent="." unique_id=278390657]
+stream = ExtResource("11_hey2k")
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
+[connection signal="body_entered" from="Area2D" to="player" method="_on_bounce_pad_body_entered"]
+[connection signal="body_entered" from="Area2D2" to="Area2D2" method="_on_body_entered"]
+[connection signal="body_entered" from="Area2D2" to="player" method="_on_bounce_pad_2_entered"]
+[connection signal="body_entered" from="Area2D2" to="player" method="_on_bounce_pad_body_entered"]
+[connection signal="body_entered" from="Area2D3" to="Area2D3" method="_on_body_entered"]
+[connection signal="body_entered" from="Area2D3" to="player" method="_on_area_2d_3_body_entered"]
+[connection signal="body_entered" from="Area2D3" to="player" method="_on_bounce_pad_3_body_entered"]
+[connection signal="body_entered" from="Area2D3" to="player" method="_on_bounce_pad_body_entered"]
+[connection signal="body_entered" from="checkpoint" to="checkpoint" method="_on_body_entered"]
