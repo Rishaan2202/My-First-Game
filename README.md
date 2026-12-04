@@ -65,7 +65,7 @@ Now, let's take a look at the entire level 1, yes you read it right, I have even
 </h2>
 <br>
 <br>
-Here comes my custom made bounce pad, and it looks so cool!!!
+<h2>Here comes my custom made bounce pad, and it looks so cool!!!</h2>
 <br>
 <br>
 <img width="43" height="29" alt="image" src="https://github.com/user-attachments/assets/63835965-03a3-4f16-97e3-f0e3bacfac15" />
